@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <!-- Top Header -->
+    <header class="dashboard-top-header">
+        <div class="header-left">
+            <i class="fas fa-user-circle profile-icon"></i>
+            <span class="username">{{ user.username }}</span>
+        </div>
+
+        <div class="header-center">
+            
+            <span class="company-name">Primetech Solutions</span>
+        </div>
+
+        <div class="header-right">
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <!-- Contact Options Section -->
+    <div class="contact-grid">
+
+        <!-- Row 1 -->
+        <div class="contact-row">
+            <!-- Contact Form -->
+            <div class="contact-card">
+                <div class="card-header">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Contact Form</h3>
+                </div>
+                <form method="POST" id="contactFormDashboard">
+                    {% csrf_token %}
+                    <input type="text" name="name" value="{{ user.username }}" placeholder="Your Name" readonly>
+                    <input type="email" name="email" value="{{ user.email }}" placeholder="Your Email" readonly>
+                    <input type="text" name="subject" placeholder="Subject" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="contact-card whatsapp">
+                <div class="card-header">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                </div>
+                <p>Chat with us directly on WhatsApp:</p>
+                <a href="https://wa.me/254740770403" target="_blank" class="contact-btn whatsapp">Start Chat</a>
+            </div>
+
+            <!-- Phone Call -->
+            <div class="contact-card phone">
+                <div class="card-header">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Phone Call</h3>
+                </div>
+                <p>Call us directly:</p>
+                <a href="tel:+254740770403" class="contact-btn phone">Call Now</a>
+            </div>
+
+            <!-- AI Assistant -->
+            <div class="contact-card ai">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Assistant</h3>
+                </div>
+                <p>Ask our AI assistant for instant help:</p>
+                <a href="/ai-assistant" class="contact-btn ai">Chat with AI</a>
+            </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="contact-row">
+            <!-- Social Media -->
+            <div class="contact-card social">
+                <div class="card-header">
+                    <i class="fas fa-hashtag"></i>
+                    <h3>Social Media</h3>
+                </div>
+                <a href="https://facebook.com/PrimetechSolutions" target="_blank" class="contact-btn fb">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://instagram.com/PrimetechSolutions" target="_blank" class="contact-btn ig">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://x.com/PrimetechSolutions" target="_blank" class="contact-btn twitter">
+                    <i class="fab fa-twitter"></i> X (Twitter)
+                </a>
+                <a href="https://github.com/PrimetechSolutions" target="_blank" class="contact-btn github">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://wa.me/254740770403" target="_blank" class="contact-btn whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+
+            <!-- Location / Map Section -->
+            <div class="contact-card map-card">
+                <div class="card-header">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Our Location</h3>
+                </div>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <p>Interactive Map</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">Neo Tokyo, Sector 7</p>
+                    </div>
+                    <div class="map-overlay"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Styles -->
+<style>
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 20px;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/* New Top Header */
+.dashboard-top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.9);
+    padding: 15px 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.header-left, .header-center, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-icon {
+    font-size: 2rem;
+    color: #FF5E00;
+}
+
+.username {
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.header-center .logo {
+    width: 50px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.company-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #FF5E00, #00B2FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logout-btn {
+    padding: 10px 20px;
+    background: #FF5E00;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #00B2FF;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* Responsive Header */
+@media (max-width: 768px) {
+    .dashboard-top-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Contact Grid & Cards (existing styles below) */
+.dashboard-header h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #FF5E00, #00B2FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.dashboard-header .subtitle {
+    text-align: center;
+    color: #FFD700;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+/* Grid container for rows */
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Each row has 4 columns */
+.contact-row {
+    display: grid;
+    grid-template-columns: repeat(2, 4fr);
+    gap: 25px;
+}
+
+@media (max-width: 1200px) {
+    .contact-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Contact Cards */
+.contact-card {
+    background: rgba(0,0,0,0.9);
+    border-radius: 20px;
+    padding: 25px;
+    color: #fff;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+}
+
+.contact-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+    color: #FF5E00;
+    transition: color 0.3s ease;
+}
+
+.contact-card:hover .card-header i {
+    color: #00B2FF;
+}
+
+.contact-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #FF5E00;
+}
+
+.contact-card p {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.contact-card input, .contact-card textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+}
+
+.contact-card button, .contact-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #FF5E00, #00B2FF);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-card button:hover, .contact-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+/* Social buttons */
+.contact-btn.fb { background: #3b5998; }
+.contact-btn.ig { background: #e1306c; }
+.contact-btn.twitter { background: #1DA1F2; }
+.contact-btn.github { background: #333; }
+.contact-btn.whatsapp { background: #25D366; }
+.contact-btn.phone { background: #FF5E00; }
+.contact-btn.ai { background: #00B2FF; }
+
+/* Map Styling */
+.map-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #111;
+}
+
+.map-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #222, #444);
+}
+
+.map-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+}
+</style>
+{% endblock %}
